@@ -26,9 +26,11 @@ Linux-native and Proton games.
 
 ## Requirements
 
-- **Wine**, installed through your distribution's package manager
 - **git**, **curl** and **unzip** (usually pre-installed)
 - A MOZA wheelbase connected over USB
+
+You don't need Wine installed. The installer ships its own Wine build, and SimHub runs
+on it.
 
 ## 1 · Run the installer
 
@@ -68,11 +70,17 @@ linux-simracing-utils/pfx/drive_c/Program Files (x86)/SimHub/
 Drop `MozaPlugin.dll` in there, restart SimHub, and enable **AZOM** when prompted.
 Everything from that point on matches the Windows guides.
 
-## 4 · Launch your games through winecarte-run
+## 4 · Launch your games
 
-For SimHub to receive telemetry, each game must be started via `winecarte-run` so its
-shared memory is visible inside Wine. For each game in Steam, open **Properties ›
-General › Launch Options** and enter:
+Games need no setup. The telemetry bridge hooks into them automatically, so launch them
+from Steam as normal and SimHub picks up their telemetry.
+
+### If SimHub isn't getting telemetry from a game
+
+`winecarte-run` is no longer required, but it's still useful as a troubleshooting step
+for a game whose telemetry doesn't come through. It wraps the game's launch so its shared
+memory is visible inside Wine. In Steam, open the game's **Properties › General › Launch
+Options** and enter:
 
 ```
 /path/to/linux-simracing-utils/bin/winecarte-run %command%
@@ -80,6 +88,9 @@ General › Launch Options** and enter:
 
 Replace the path with wherever you cloned the repo. The `%command%` part matters: it
 tells Steam to run the game itself after the wrapper.
+
+If you added this to your games for an older install, you can remove it from any game
+whose telemetry works without it.
 
 ## If the plugin can't see your wheelbase, or inputs are missing
 
